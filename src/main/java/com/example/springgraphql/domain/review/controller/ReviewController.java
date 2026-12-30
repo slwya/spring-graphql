@@ -1,16 +1,21 @@
 package com.example.springgraphql.domain.review.controller;
 
+import com.example.springgraphql.domain.product.entity.Product;
 import com.example.springgraphql.domain.review.dto.ReviewInput;
 import com.example.springgraphql.domain.review.entity.Review;
 import com.example.springgraphql.domain.review.service.ReviewService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.graphql.data.method.annotation.Argument;
+import org.springframework.graphql.data.method.annotation.BatchMapping;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * <pre>
@@ -24,6 +29,14 @@ public class ReviewController {
 
     public ReviewController(ReviewService reviewService) {
         this.reviewService = reviewService;
+    }
+
+    @BatchMapping(typeName = "Product", field = "reviews")
+    public Map<Product, List<Review>> reviews(List<Product> products) {
+        var productCodes = products.stream().map(Product::getProductCode).distinct().toList();
+        var reviews = reviewService.reviewsByProductCodes(productCodes);
+        return products.stream().collect(Collectors.toMap(
+                Function.identity(), product -> reviews.getOrDefault(product.getProductCode(), List.of())));
     }
 
     /**

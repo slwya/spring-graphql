@@ -8,7 +8,10 @@ import com.example.springgraphql.domain.review.repository.ReviewRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * <pre>
@@ -33,6 +36,11 @@ public class ReviewService {
      */
     public List<Review> reviewByProductCode(Long productCode) {
         return reviewRepository.findAllByProductCodeOrderByReviewCodeAsc(productCode);
+    }
+
+    public Map<Long, List<Review>> reviewsByProductCodes(Collection<Long> productCodes) {
+        return reviewRepository.findAllByProductCodeInOrderByReviewCodeAsc(productCodes).stream()
+                .collect(Collectors.groupingBy(Review::getProductCode));
     }
 
     /**

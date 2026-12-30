@@ -2,6 +2,7 @@ type Product {
     productCode : Long
     productName : String
     price : Long
+    reviews : [Review!]!
 }
 
 input ProductInput {

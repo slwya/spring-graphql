@@ -26,6 +26,42 @@ class ProductControllerTest {
     }
 
     @Test
+    void productByCodeReturnsReviewsInReviewCodeOrder() {
+        graphQlTester.document("""
+                        mutation {
+                            insertReview(input: {productCode: 1, content: "두 번째 상품평", score: 5})
+                        }
+                        """)
+                .execute()
+                .path("insertReview").entity(Boolean.class).isEqualTo(true);
+
+        graphQlTester.document("{ productByCode(productCode: 1) { reviews { content score } } }")
+                .execute()
+                .path("productByCode.reviews").matchesJsonStrictly("""
+                        [{"content": "상품평1", "score": 1}, {"content": "두 번째 상품평", "score": 5}]
+                        """);
+    }
+
+    @Test
+    void productsGroupsReviewsByProductAndReturnsEmptyListWhenNoneRemain() {
+        graphQlTester.document("mutation { deleteReview(reviewCode: 2) }")
+                .execute()
+                .path("deleteReview").entity(Boolean.class).isEqualTo(true);
+
+        graphQlTester.document("{ products { productCode reviews { reviewCode } } }")
+                .execute()
+                .path("products[?(@.productCode == 1)]").matchesJsonStrictly("""
+                        [{"productCode": 1, "reviews": [{"reviewCode": 1}]}]
+                        """)
+                .path("products[?(@.productCode == 2)]").matchesJsonStrictly("""
+                        [{"productCode": 2, "reviews": []}]
+                        """)
+                .path("products[?(@.productCode == 3)]").matchesJsonStrictly("""
+                        [{"productCode": 3, "reviews": [{"reviewCode": 3}]}]
+                        """);
+    }
+
+    @Test
     void productsIncludesSeededProducts() {
         graphQlTester.document("{ products { productCode } }")
                 .execute()
