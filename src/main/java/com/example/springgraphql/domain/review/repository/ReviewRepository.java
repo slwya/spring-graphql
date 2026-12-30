@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Optional;
+import java.util.List;
 
 /**
  * <pre>
@@ -15,8 +15,8 @@ import java.util.Optional;
 
 @Repository
 public interface ReviewRepository extends JpaRepository<Review, Long> {
-    Optional<Review> findByProductCode(Long productCode);
+    List<Review> findAllByProductCodeOrderByReviewCodeAsc(Long productCode);
 
     @Transactional
-    void deleteByProductCode(Long productCode);
+    long deleteByReviewCode(Long reviewCode);
 }

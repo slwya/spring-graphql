@@ -7,7 +7,7 @@ type Review {
 
 input ReviewInput {
     reviewCode : Long
-    productCode : Long
-    content : String
-    score : Int
+    productCode : Long!
+    content : String!
+    score : Int!
 }

@@ -1,5 +1,5 @@
-drop table if exists PRODUCT;
 drop table if exists REVIEW;
+drop table if exists PRODUCT;
 
 CREATE TABLE PRODUCT
 (
@@ -14,6 +14,7 @@ CREATE TABLE REVIEW
     reviewCode  BIGINT NOT NULL AUTO_INCREMENT,
     productCode BIGINT NOT NULL,
     content VARCHAR(500) NOT NULL,
-    score   TINYINT NOT NULL,
-    PRIMARY KEY (reviewCode)
+    score   INTEGER NOT NULL,
+    PRIMARY KEY (reviewCode),
+    FOREIGN KEY (productCode) REFERENCES PRODUCT (productCode) ON DELETE CASCADE
 );

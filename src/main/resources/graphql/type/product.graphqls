@@ -6,6 +6,6 @@ type Product {
 
 input ProductInput {
     productCode : Long
-    productName : String
-    price : Long
+    productName : String!
+    price : Long!
 }

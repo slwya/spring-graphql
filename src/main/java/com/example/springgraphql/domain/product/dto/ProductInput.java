@@ -18,5 +18,5 @@ public record ProductInput(
 
         // 상품 가격
         @PositiveOrZero(message = "0이상 입력")
-        int price) {
+        long price) {
 }

@@ -1,41 +1,38 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.0.2'
-    id 'io.spring.dependency-management' version '1.1.0'
+    id 'org.springframework.boot' version '4.2.1'
 }
 
 group = 'com.example'
 version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '17'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
 
 repositories {
     mavenCentral()
 }
 
-ext {
-    graphqlExtendScalarVersion = '19.1'
-    resilience4jVersion = '2.0.2'
-}
-
 dependencies {
-    // graphql
-    implementation 'org.springframework.boot:spring-boot-starter-graphql'
-    // graphql scalars extend
-    implementation "com.graphql-java:graphql-java-extended-scalars:${graphqlExtendScalarVersion}"
-    // jpa
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    // h2 db
-    runtimeOnly 'com.h2database:h2'
-    // spring web
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    // validation
-    implementation 'org.springframework.boot:spring-boot-starter-validation'
-    // resilience4j
-    implementation "io.github.resilience4j:resilience4j-spring-boot2:${resilience4jVersion}"
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
 
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.springframework:spring-webflux'
-    testImplementation 'org.springframework.graphql:spring-graphql-test'
+    implementation 'org.springframework.boot:spring-boot-starter-graphql'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'com.graphql-java:graphql-java-extended-scalars:24.1'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.springframework.boot:spring-boot-h2console'
+
+    implementation 'org.springframework.boot:spring-boot-starter-aspectj'
+    implementation 'io.github.resilience4j:resilience4j-spring-boot4:2.4.0'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-graphql-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {

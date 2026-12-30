@@ -1,3 +1,31 @@
 # Spring GraphQL
 
-JDK 17에서 `bash gradlew test`로 테스트를 실행하고 `bash gradlew bootRun`으로 서버를 시작합니다.
+상품과 상품평을 관리하는 Spring Boot 4.2.1 애플리케이션입니다.
+Spring for GraphQL 2.1.1과 GraphQL Java 26.2의 버전은 Spring Boot가 관리합니다.
+
+## 실행
+
+JDK 21을 설치하고 `JAVA_HOME`을 해당 JDK로 지정합니다. Gradle은 프로젝트의 Wrapper를 사용합니다.
+
+```sh
+./gradlew test
+./gradlew bootRun
+```
+
+서버가 시작되면 `/graphiql`에서 다음 쿼리를 실행하거나 `/graphql`에 POST로 요청합니다.
+
+```graphql
+query {
+  productByCode(productCode: 1) { productName price }
+  reviewByProductCode(productCode: 1) { reviewCode content score }
+}
+```
+
+상품평 조회는 상품 코드로 목록을 반환합니다. `deleteReview`는 상품평 코드로 한 건만 삭제하고,
+`deleteProduct`는 해당 상품의 상품평도 함께 삭제합니다.
+
+## 개발 데이터
+
+시작할 때마다 H2 인메모리 DB에 상품과 상품평을 각각 8개씩 넣습니다.
+`/h2-console`에서는 시작 로그의 `Database available at`에 표시되는 JDBC URL을 사용합니다.
+앱을 종료하면 데이터가 사라집니다.

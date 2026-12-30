@@ -24,7 +24,7 @@ public class Product {
     private String productName;
 
     // 상품 가격
-    private int price;
+    private long price;
 
     public Product(ProductInput productInput) {
         this.productCode = productInput.productCode();
@@ -33,6 +33,17 @@ public class Product {
     }
 
     public Product() {
+    }
 
+    public Long getProductCode() {
+        return productCode;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public long getPrice() {
+        return price;
     }
 }

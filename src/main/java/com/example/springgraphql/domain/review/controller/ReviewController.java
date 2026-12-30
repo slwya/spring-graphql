@@ -10,7 +10,7 @@ import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
-
+import java.util.List;
 
 /**
  * <pre>
@@ -30,17 +30,17 @@ public class ReviewController {
      * 리뷰 조회
      *
      * @param productCode 상품 코드
-     * @return 리뷰
+     * @return 상품별 리뷰 목록
      */
     @QueryMapping
-    public Review reviewByProductCode(@Argument @Valid @Min(value = 1, message = "code is min 1") Long productCode) {
+    public List<Review> reviewByProductCode(@Argument @Valid @Min(value = 1, message = "code is min 1") Long productCode) {
         return reviewService.reviewByProductCode(productCode);
     }
 
     /**
      * 리뷰 입력
      *
-     * @param reviewInput productInput
+     * @param reviewInput 리뷰 정보
      * @return 저장 결과
      */
     @MutationMapping
@@ -50,11 +50,11 @@ public class ReviewController {
 
     /**
      * 리뷰 삭제
-     * @param productCode 상품 코드
+     * @param reviewCode 리뷰 코드
      * @return 삭제 결과
      */
     @MutationMapping
-    public boolean deleteReview(@Argument @Valid @Min(value = 1, message = "code is min 1") Long productCode) {
-        return reviewService.deleteReview(productCode);
+    public boolean deleteReview(@Argument @Valid @Min(value = 1, message = "code is min 1") Long reviewCode) {
+        return reviewService.deleteReview(reviewCode);
     }
 }

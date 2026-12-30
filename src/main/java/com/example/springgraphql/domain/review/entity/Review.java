@@ -29,7 +29,6 @@ public class Review {
     private int score;
 
     public Review() {
-
     }
 
     public Review(ReviewInput reviewInput) {
@@ -37,5 +36,21 @@ public class Review {
         this.productCode = reviewInput.productCode();
         this.content = reviewInput.content();
         this.score = reviewInput.score();
+    }
+
+    public Long getReviewCode() {
+        return reviewCode;
+    }
+
+    public Long getProductCode() {
+        return productCode;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public int getScore() {
+        return score;
     }
 }
